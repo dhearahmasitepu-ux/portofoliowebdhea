@@ -1,0 +1,753 @@
+/* === VARIABEL WARNA & TEMA DARK GLASSMORPHISM === */
+:root {
+    --bg-main: #090d16;
+    --bg-card: rgba(17, 24, 39, 0.7);
+    --bg-card-hover: rgba(30, 41, 59, 0.85);
+    --primary: #38bdf8;
+    --secondary: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(56, 189, 248, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* === EFEK CAHAYA AMBIENT BACKGROUND === */
+.bg-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(130px);
+    z-index: -1;
+    opacity: 0.22;
+    pointer-events: none;
+}
+
+.glow-1 {
+    top: -100px;
+    left: -100px;
+    background: #38bdf8;
+}
+
+.glow-2 {
+    bottom: 10%;
+    right: -120px;
+    background: #818cf8;
+}
+
+/* === NAVIGASI === */
+header {
+    background: rgba(9, 13, 22, 0.8);
+    backdrop-filter: blur(14px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+nav {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1.1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text-main);
+}
+
+.nav-links .nav-cta {
+    background: var(--accent-gradient);
+    color: #090d16;
+    font-weight: 700;
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nav-links .nav-cta:hover {
+    color: #090d16;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+}
+
+/* === STRUKTUR SECTION UMUM === */
+section {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* === 1. HERO / PERKENALAN SINGKAT === */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    min-height: 82vh;
+}
+
+.hero-text {
+    flex: 1.2;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.4rem;
+}
+
+.badge .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.hero-text h1 {
+    font-size: 3.1rem;
+    font-weight: 800;
+    line-height: 1.18;
+    margin-bottom: 1.25rem;
+}
+
+.hero-text h1 span {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    margin-bottom: 2.2rem;
+}
+
+.hero-text p strong {
+    color: var(--text-main);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--accent-gradient);
+    color: #090d16;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    background: var(--bg-card-hover);
+}
+
+/* Kartu Profil Visual di Kanan Hero */
+.hero-visual {
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.avatar-ring {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    padding: 4px;
+    background: var(--accent-gradient);
+}
+
+.avatar-inner {
+    width: 100%;
+    height: 100%;
+    background-color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    overflow: hidden;
+}
+
+.avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.profile-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.25rem;
+}
+
+.profile-card .role {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-stats {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 1.25rem;
+}
+
+.card-stats strong {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--primary);
+}
+
+.card-stats span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* === 2. DAFTAR KETERAMPILAN === */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+}
+
+.skill-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    border-radius: 18px;
+    border: 1px solid var(--border-glass);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-hover);
+}
+
+.skill-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+}
+
+.skill-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.35rem;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    font-family: 'Fira Code', monospace;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    color: #e2e8f0;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+/* === 3. KARYA & FILTER JAVASCRIPT === */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border: 1px solid var(--border-glass);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.25s ease;
+}
+
+.filter-btn .count {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
+
+.filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-main);
+}
+
+.filter-btn.active {
+    background: var(--accent-gradient);
+    color: #090d16;
+    border-color: transparent;
+}
+
+.filter-btn.active .count {
+    background: rgba(9, 13, 22, 0.2);
+    color: #090d16;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, border-color 0.3s;
+    animation: fadeUp 0.45s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--border-hover);
+}
+
+.project-card.hide {
+    display: none;
+}
+
+.project-banner {
+    height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: white;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.project-banner i {
+    font-size: 2.2rem;
+}
+
+.bg-web { background: linear-gradient(135deg, #0284c7, #3b82f6); }
+.bg-desain { background: linear-gradient(135deg, #be185d, #f43f5e); }
+.bg-pemrograman { background: linear-gradient(135deg, #047857, #10b981); }
+
+.project-content {
+    padding: 1.75rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-category {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+}
+
+.project-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.7rem;
+}
+
+.project-content p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    border-top: 1px solid var(--border-glass);
+    padding-top: 1rem;
+}
+
+.project-tech span {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.08);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+}
+
+/* === TOMBOL DEMO KARYA === */
+.demo-btn {
+    margin-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.25s ease;
+}
+
+.demo-btn:hover {
+    background: var(--primary);
+    color: #090d16;
+    transform: translateY(-2px);
+}
+
+/* === 4. MENU KONTAK (GITHUB, INSTAGRAM, WHATSAPP) === */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+}
+
+.contact-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+}
+
+.contact-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.contact-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+}
+
+/* Warna Khusus Per Platform */
+.github-card .contact-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+.github-card:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.06);
+}
+
+.ig-card .contact-icon {
+    background: rgba(236, 72, 153, 0.15);
+    color: #f472b6;
+}
+.ig-card:hover {
+    border-color: rgba(244, 114, 182, 0.45);
+    box-shadow: 0 12px 30px rgba(236, 72, 153, 0.12);
+}
+
+.wa-card .contact-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+.wa-card:hover {
+    border-color: rgba(74, 222, 128, 0.45);
+    box-shadow: 0 12px 30px rgba(34, 197, 94, 0.12);
+}
+
+.copy-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copy-btn:hover {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.contact-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.2rem;
+}
+
+.contact-handle {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88rem;
+    color: var(--primary);
+    margin-bottom: 0.9rem;
+}
+
+.contact-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.6rem;
+    flex: 1;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: 1px solid var(--border-glass);
+    transition: all 0.25s;
+}
+
+.github-card .contact-link:hover {
+    background: #ffffff;
+    color: #090d16;
+}
+
+.ig-card .contact-link:hover {
+    background: linear-gradient(135deg, #ec4899, #f59e0b);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.wa-card .contact-link:hover {
+    background: #22c55e;
+    color: #090d16;
+    border-color: transparent;
+}
+
+/* === NOTIFIKASI TOAST === */
+.toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--primary);
+    color: #090d16;
+    font-weight: 700;
+    padding: 0.85rem 1.4rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border-glass);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+footer strong {
+    color: var(--text-main);
+}
+
+/* === RESPONSIF MOBILE === */
+@media (max-width: 820px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 2.5rem;
+    }
+    .hero-text h1 {
+        font-size: 2.3rem;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .nav-links {
+        gap: 1.1rem;
+    }
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+}

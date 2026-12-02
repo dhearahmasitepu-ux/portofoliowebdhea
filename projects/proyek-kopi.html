@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Senja Lokal — Katalog Menu & Pesan Online</title>
+    <style>
+        :root {
+            --bg: #faf7f2;
+            --card: #ffffff;
+            --brown-dark: #3e2723;
+            --brown-accent: #b45309;
+            --text: #292524;
+            --muted: #78716c;
+            --wa-green: #16a34a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 5rem; }
+
+        /* Header */
+        header {
+            background: var(--brown-dark);
+            color: #fff;
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+        header p { color: #d6ccc2; font-size: 0.95rem; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+        /* Filter Kategori */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+        .filter-btn {
+            padding: 0.55rem 1.25rem;
+            border-radius: 999px;
+            border: 1px solid #d6d3d1;
+            background: #fff;
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--brown-accent);
+            color: #fff;
+            border-color: var(--brown-accent);
+        }
+
+        /* Grid Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .menu-card {
+            background: var(--card);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f5f5f4;
+        }
+        .menu-card.hide { display: none; }
+        .menu-thumb {
+            height: 130px;
+            background: linear-gradient(135deg, #78350f, #b45309);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .menu-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+        .menu-cat {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--brown-accent);
+            margin-bottom: 0.25rem;
+        }
+        .menu-body h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .menu-body p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; flex: 1; }
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f5f5f4;
+            padding-top: 0.8rem;
+        }
+        .price { font-weight: 800; color: var(--brown-dark); font-size: 1rem; }
+        .btn-add {
+            background: var(--brown-dark);
+            color: #fff;
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-add:hover { background: var(--brown-accent); }
+
+        /* Keranjang Melayang di Bawah */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--brown-dark);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        .cart-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cart-actions { display: flex; gap: 0.6rem; }
+        .btn-reset {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-wa {
+            background: var(--wa-green);
+            color: #fff;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>☕ Kopi Senja Lokal</h1>
+    <p>Katalog Menu UMKM Kedai Kopi — Pilih menu & pesan langsung via WhatsApp</p>
+</header>
+
+<div class="container">
+    <!-- Tombol Filter -->
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">Semua Menu</button>
+        <button class="filter-btn" data-filter="kopi">Kopi</button>
+        <button class="filter-btn" data-filter="non-kopi">Non-Kopi</button>
+        <button class="filter-btn" data-filter="camilan">Camilan</button>
+    </div>
+
+    <!-- Daftar Menu -->
+    <div class="menu-grid" id="menuGrid">
+        <div class="menu-card" data-category="kopi">
+            <div class="menu-thumb">☕</div>
+            <div class="menu-body">
+                <span class="menu-cat">Kopi</span>
+                <h3>Es Kopi Susu Gula Aren</h3>
+                <p>Perpaduan espresso house blend lokal dengan susu segar dan gula aren murni.</p>
+                <div class="menu-footer">
+                    <span class="price">Rp 18.000</span>
+                    <button class="btn-add" onclick="tambahKeKeranjang('Es Kopi Susu Gula Aren', 18000)">+ Pesan</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="kopi">
+            <div class="menu-thumb">🧊</div>
+            <div class="menu-body">
+                <span class="menu-cat">Kopi</span>
+                <h3>Americano Dingin</h3>
+                <p>Ekstraksi biji kopi Arabika Mandailing dengan karakter rasa segar dan bersih.</p>
+                <div class="menu-footer">
+                    <span class="price">Rp 15.000</span>
+                    <button class="btn-add" onclick="tambahKeKeranjang('Americano Dingin', 15000)">+ Pesan</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="non-kopi">
+            <div class="menu-thumb">🍵</div>
+            <div class="menu-body">
+                <span class="menu-cat">Non-Kopi</span>
+                <h3>Matcha Latte Creamy</h3>
+                <p>Bubuk teh hijau Jepang pilihan yang dikocok lembut bersama susu segar.</p>
+                <div class="menu-footer">
+                    <span class="price">Rp 20.000</span>
+                    <button class="btn-add" onclick="tambahKeKeranjang('Matcha Latte Creamy', 20000)">+ Pesan</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card" data-category="camilan">
+            <div class="menu-thumb">🥐</div>
+            <div class="menu-body">
+                <span class="menu-cat">Camilan</span>
+                <h3>Pisang Goreng Crispy Cokelat</h3>
+                <p>Pisang kepok manis dibalut tepung renyah dengan taburan keju dan cokelat lumer.</p>
+                <div class="menu-footer">
+                    <span class="price">Rp 14.000</span>
+                    <button class="btn-add" onclick="tambahKeKeranjang('Pisang Goreng Crispy', 14000)">+ Pesan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bar Keranjang Bawah -->
+<div class="cart-bar">
+    <div class="cart-inner">
+        <div>
+            <span style="font-size: 0.85rem; color: #d6ccc2;">Keranjang (<strong id="jumlahItem">0</strong> item)</span>
+            <div style="font-size: 1.15rem; font-weight: 800;" id="totalHarga">Rp 0</div>
+        </div>
+        <div class="cart-actions">
+            <button class="btn-reset" onclick="resetKeranjang()">Reset</button>
+            <button class="btn-wa" onclick="checkoutWhatsApp()">Pesan via WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Filter Kategori Menu
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+
+            menuCards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+        });
+    });
+
+    // Logika Keranjang & Checkout WhatsApp
+    let keranjang = [];
+
+    function tambahKeKeranjang(nama, harga) {
+        const ada = keranjang.find(item => item.nama === nama);
+        if (ada) {
+            ada.qty += 1;
+        } else {
+            keranjang.push({ nama, harga, qty: 1 });
+        }
+        updateTampilanKeranjang();
+    }
+
+    function resetKeranjang() {
+        keranjang = [];
+        updateTampilanKeranjang();
+    }
+
+    function updateTampilanKeranjang() {
+        const totalItem = keranjang.reduce((sum, item) => sum + item.qty, 0);
+        const totalHarga = keranjang.reduce((sum, item) => sum + (item.harga * item.qty), 0);
+
+        document.getElementById('jumlahItem').textContent = totalItem;
+        document.getElementById('totalHarga').textContent = 'Rp ' + totalHarga.toLocaleString('id-ID');
+    }
+
+    function checkoutWhatsApp() {
+        if (keranjang.length === 0) {
+            alert("Keranjang masih kosong! Pilih menu terlebih dahulu.");
+            return;
+        }
+
+        let pesan = "Halo Kopi Senja Lokal, saya ingin memesan:%0A%0A";
+        let total = 0;
+
+        keranjang.forEach((item, i) => {
+            const subtotal = item.harga * item.qty;
+            total += subtotal;
+            pesan += `${i + 1}. ${item.nama} (${item.qty}x) - Rp ${subtotal.toLocaleString('id-ID')}%0A`;
+        });
+
+        pesan += `%0A*Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*`;
+        
+        // Ganti nomor tujuan dengan nomor WhatsApp kedai/Anda
+        const nomorWA = "6281234567890";
+        window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+    }
+</script>
+</body>
+</html>
